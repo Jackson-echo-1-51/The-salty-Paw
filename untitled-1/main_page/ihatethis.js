@@ -2,20 +2,21 @@
 
 console.log('before you even THINK about asking to change the site pathing, remember that everything her can break at a moments notice');
 
-/* carousel code */
+/* CAROUSEL */
 
 const track = document.querySelector('.track');
 
 if (track && track.children.length > 0) {
 
-  track.appendChild(track.children[0].cloneNode(true));
+  const originalImages = Array.from(track.children);
+  const total = originalImages.length;
 
-  const total = track.children.length - 1;
+  track.appendChild(originalImages[0].cloneNode(true));
+
   let index = 0;
+  let carouselTimer;
 
-  function next() {
-
-    index++;
+  function showSlide() {
 
     const reduceMotion = document.documentElement.classList.contains('reduce-motion');
 
@@ -25,27 +26,65 @@ if (track && track.children.length > 0) {
 
     track.style.transform = `translateX(-${index * 100}%)`;
 
-    if (reduceMotion && index === total) {
-      index = 0;
-      track.style.transform = 'translateX(0)';
-    }
   }
 
-  track.addEventListener('transitionend', () => {
+  function next() {
+
+    index++;
+
+    showSlide();
 
     if (index === total) {
-      track.style.transition = 'none';
-      index = 0;
-      track.style.transform = 'translateX(0)';
+
+      setTimeout(() => {
+
+        track.style.transition = 'none';
+        index = 0;
+        showSlide();
+
+      }, 500);
+
+    }
+
+  }
+
+  function startCarousel() {
+
+    clearInterval(carouselTimer);
+
+    if (!document.hidden) {
+      carouselTimer = setInterval(next, 3000);
+    }
+
+  }
+
+  function resetCarousel() {
+
+    index = 0;
+    track.style.transition = 'none';
+    showSlide();
+
+    startCarousel();
+
+  }
+
+  document.addEventListener('visibilitychange', () => {
+
+    if (document.hidden) {
+      clearInterval(carouselTimer);
+    } else {
+      resetCarousel();
     }
 
   });
 
-  setInterval(next, 2000);
+  window.addEventListener('pageshow', resetCarousel);
+
+  resetCarousel();
 
 }
 
-/* carousel code end */
+/* CAROUSEL END */
 
 /* carousel code end */
 // accesibility button stuff

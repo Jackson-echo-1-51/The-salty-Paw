@@ -1,5 +1,6 @@
 
 /* ACCESSIBILITY SETTINGS */
+/* ACCESSIBILITY SETTINGS */
 
 html {
     font-size: calc(100% * var(--font-scale, 1));
@@ -35,6 +36,18 @@ html {
     outline-offset: 2px;
 }
 
+button.access-button {
+    color: #66A0CC;
+}
+#panel {
+    text-align: left;
+}
+
+#panel button {
+    color: #66A0CC;
+    display: block;
+    margin: 5px 0;
+}
 
 /*GENERAL*/
 
@@ -65,7 +78,7 @@ button {
     background-color: #f1daa7ff;
     color: #66A0CC; 
     border: none;
-    margin: 5px auto;
+    margin: 5px 0;
 }
 /*GENERAL END*/
 
