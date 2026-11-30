@@ -1,0 +1,83 @@
+     
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>The Salty Paw</title>
+    <meta name="author" content="Owen Carneavale, with help from Jackson, William, and Kellan">
+    <link rel="stylesheet" href="productgroup.css">
+    <link rel="icon" class="favacon" type="image/png" href="\../main_page/Thesaltypawlogo.png">
+  </head>
+  <body>
+   
+    <button id="toggle" aria-expanded="false" aria-controls="panel">
+  Accessibility options
+</button>
+
+<div id="panel" role="region" label="Accessibility options" hidden>
+  <button data-action="font-up">Larger text</button>
+  <button data-action="font-down">Smaller text</button>
+  <button data-action="contrast" aria-pressed="false">High contrast</button>
+  <button data-action="reduceMotion" aria-pressed="false">Reduce motion</button>
+  <button data-action="dyslexia" aria-pressed="false">Readable font</button>
+  <button data-action="reset">Reset all</button>
+</div>
+    <div class="main"><h1 class="tagline">Pawsome brand for coastal hands</h1></div>
+        <div class="nav">
+          <img class="hamburger" id="hamburger" src="../main_page/hamburgermenu.png" alt="Hamburger.jpgggg" onclick="poof()">
+          <div id="navbar" class="navbar">
+          <div class="navlinks">
+          <table>
+          <tr>
+            <td><p class="navlink"><a href="../contactus.html">Contact us / More Info</a></p></td>
+            <td><p class="navlink"><a href="../main_page/mainpage.html">Home</a></p></td>
+            <td><p class="navlink"><a href="../products.html">Products</a></p></td>
+          </tr>
+          </table>
+          </div>
+        </div>
+        </div>
+        <div class="main">
+        <div id="beans" class="thxbox">
+          <p>Thanks for purchasing!</p>
+          <button class="cols" onclick="cancel1()">
+          Close</button>
+          </div>
+      <div id="beanz" class="orderinfo">
+        <div class="thingymabob">
+        <form method="dialog" onsubmit="unbuy1()">
+    <label> Name on the card<br> <input name="ccname" placeholder="First-Name Last-Name" autofocus required/></label>
+<br><br>
+    <label>Credit card number<br> <input name="cardnumber" placeholder="Type Here" pattern="[0-9]{12,19}" required/> </label>
+<br><br>
+    <label> Card Security Code <br> <input name="csc" placeholder="Type Here" pattern="[0-9]{3,4}" required/> </label>
+<br><br>
+    <label>Expiry date<br> <input name="cc-exp" placeholder="mm-yy" requiredpattern="[0-1][0-9]-[0-9][0-9]"/></label>
+<br><br>
+    <button class="ohno">
+      Purchase
+    </button>
+    <button class="cancel" onclick="cancel1()">
+          cancel</button>
+        </form>
+        
+  </div>
+        </div>
+<table class="fthis"><tr><td></td>
+<td>
+  <div class="text">
+<p class="pname">Customizable Baseball Hat - Personalized Adjustable Cap for Men and Women - Custom Everyday Hat - Unique Personalized Headwear</p>
+<p class="pdesc">About this item:</p><ul>
+<li><p class="pdesc">[Customizable Hat] - Create a hat that reflects your personal style with this customizable baseball cap. Personalize your hat with your choice of available colors, designs, and customization options to create a unique accessory that stands out. Whether you prefer a simple, classic look or a more personalized design, this hat gives you the freedom to make it your own.</p></li>
+<li><p class="pdesc">[Comfortable Everyday Wear] - Designed for everyday use, this versatile baseball hat makes a great addition to any casual wardrobe. Its classic design makes it suitable for outdoor activities, beach trips, vacations, sporting events, and daily wear. Enjoy a combination of personal style and practical functionality wherever you go.</p></li>
+<li><p class="pdesc">[Personalized Style] - Make your headwear truly unique with a custom-designed hat. Whether you're creating a hat for yourself, matching with friends, or looking for a thoughtful personalized gift, this customizable cap offers plenty of opportunities to express your creativity. Create a design that represents your personality and makes your hat one of a kind.</p></li></ul>
+
+        <button class="omgbuy"onclick="buy1()">Purchase</button>
+        </div></td>
+        </tr></table>
+    <p>Create a hat that's uniquely yours with our Customizable Hat! Choose your preferred style, colors, and personalized design to create a hat that matches your personality. Whether you're looking for a personalized baseball cap, a custom embroidered hat, or a unique everyday accessory, this hat lets you make it your own.
+Perfect for everyday wear, beach trips, outdoor adventures, and gifts, our customizable hats combine personal style with versatility. Design yours today and wear something that's truly one of a kind!</p>
+    <p class="invis"> </p>
+</div>
+<script src="brainmelter9000.js"></script>
+</body>
+</html>
