@@ -1,113 +1,215 @@
+
 /* Place your JavaScript in this file */
 
 console.log('before you even THINK about asking to change the site pathing, remember that everything her can break at a moments notice');
 
-/* CAROUSEL */
+
+/* ==============================
+   CAROUSEL
+============================== */
 
 const track = document.querySelector('.track');
 
 if (track && track.children.length > 0) {
 
-  const originalImages = Array.from(track.children);
-  const total = originalImages.length;
+    const originalImages = Array.from(track.children);
+    const total = originalImages.length;
 
-  track.appendChild(originalImages[0].cloneNode(true));
+    // Clone first image
+    track.appendChild(originalImages[0].cloneNode(true));
 
-  let index = 0;
-  let carouselTimer;
+    let index = 0;
+    let carouselTimer;
 
-  function showSlide() {
+    const slideInterval = 1000;
+    const slideDuration = 500;
 
-    const reduceMotion = document.documentElement.classList.contains('reduce-motion');
+    function reducedMotion() {
+        return document.documentElement.classList.contains('reduce-motion');
+    }
 
-    track.style.transition = reduceMotion
-      ? 'none'
-      : 'transform 0.5s ease';
+    function showSlide(animate = true) {
 
-    track.style.transform = `translateX(-${index * 100}%)`;
+        const slideWidth = track.parentElement.clientWidth;
 
-  }
+        track.style.transition =
+            (animate && !reducedMotion())
+                ? `transform ${slideDuration}ms ease-in-out`
+                : 'none';
 
-  function next() {
+        track.style.transform =
+            `translateX(-${index * slideWidth}px)`;
 
-    index++;
+    }
 
-    showSlide();
+    function scheduleNext() {
 
-    if (index === total) {
+        clearTimeout(carouselTimer);
 
-      setTimeout(() => {
+        if (!document.hidden) {
+            carouselTimer = setTimeout(next, slideInterval);
+        }
 
+    }
+
+    function jumpToFirst() {
+
+        // Disable transition
         track.style.transition = 'none';
+
+        // Return to original first image
         index = 0;
-        showSlide();
 
-      }, 500);
+        track.style.transform = 'translateX(0px)';
+
+        // Force immediate layout update
+        void track.offsetWidth;
+
+        // Schedule next slide
+        scheduleNext();
 
     }
 
-  }
+    function next() {
 
-  function startCarousel() {
+        if (document.hidden) return;
 
-    clearInterval(carouselTimer);
+        if (index === total - 1) {
 
-    if (!document.hidden) {
-      carouselTimer = setInterval(next, 3000);
+            // Move to cloned first image
+            index++;
+            showSlide();
+
+            if (reducedMotion()) {
+                jumpToFirst();
+            }
+
+        } else {
+
+            index++;
+            showSlide();
+
+            if (reducedMotion()) {
+                scheduleNext();
+            }
+
+        }
+
     }
 
-  }
+    // Detect when each slide transition finishes
+    track.addEventListener('transitionend', (e) => {
 
-  function resetCarousel() {
+        if (e.propertyName !== 'transform') return;
 
-    index = 0;
-    track.style.transition = 'none';
-    showSlide();
+        if (index === total) {
 
-    startCarousel();
+            // Instantly reset after reaching cloned image
+            jumpToFirst();
 
-  }
+        } else {
 
-  document.addEventListener('visibilitychange', () => {
+            // Start display timer after transition finishes
+            scheduleNext();
 
-    if (document.hidden) {
-      clearInterval(carouselTimer);
-    } else {
-      resetCarousel();
+        }
+
+    });
+
+    function resetCarousel() {
+
+        clearTimeout(carouselTimer);
+
+        index = 0;
+
+        showSlide(false);
+
+        scheduleNext();
+
     }
 
-  });
+    // Stop when page is hidden
+    document.addEventListener('visibilitychange', () => {
 
-  window.addEventListener('pageshow', resetCarousel);
+        if (document.hidden) {
 
-  resetCarousel();
+            clearTimeout(carouselTimer);
+
+        } else {
+
+            resetCarousel();
+
+        }
+
+    });
+
+    // Handle browser restoration
+    window.addEventListener('pageshow', resetCarousel);
+
+    // Handle window resizing
+    window.addEventListener('resize', () => {
+        showSlide(false);
+    });
+
+    // Initialize
+    resetCarousel();
 
 }
 
 /* CAROUSEL END */
 
-/* carousel code end */
-// accesibility button stuff
+
+
+
+   //ACCESSIBILITY SETTINGS
+
 const root = document.documentElement;
 const KEY = 'prefs';
-const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-const save = (p) => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch {} };
+
+// Load saved preferences
+const load = () => {
+
+    try {
+        return JSON.parse(localStorage.getItem(KEY)) || {};
+    } catch {
+        return {};
+    }
+
+};
+
+
+const save = (p) => {
+
+    try {
+        localStorage.setItem(KEY, JSON.stringify(p));
+    } catch {}
+
+};
 
 let prefs = load();
 
 const classMap = {
-  contrast: 'high-contrast',
-  reduceMotion: 'reduce-motion',
-  dyslexia: 'dyslexia-font',
+    contrast: 'high-contrast',
+    reduceMotion: 'reduce-motion',
+    dyslexia: 'dyslexia-font',
 };
 
 function apply() {
-  root.style.setProperty('--font-scale', prefs.fontScale || 1);
-  for (const [key, cls] of Object.entries(classMap)) {
-    root.classList.toggle(cls, !!prefs[key]);
-    const btn = document.querySelector(`[data-action="${key}"]`);
-    if (btn) btn.setAttribute('aria-pressed', String(!!prefs[key]));
-  }
+
+    root.style.setProperty('--font-scale', prefs.fontScale ?? 1);
+
+    for (const [key, cls] of Object.entries(classMap)) {
+
+        root.classList.toggle(cls, !!prefs[key]);
+
+        const btn = document.querySelector(`[data-action="${key}"]`);
+
+        if (btn) {
+            btn.setAttribute('aria-pressed', String(!!prefs[key]));
+        }
+
+    }
+
 }
 
 const toggle = document.getElementById('toggle');
@@ -115,41 +217,68 @@ const panel = document.getElementById('panel');
 
 if (toggle && panel) {
 
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
-    panel.hidden = open;
-  });
+    toggle.addEventListener('click', () => {
 
-  panel.addEventListener('click', (e) => {
-    const action = e.target.dataset.action;
-    if (!action) return;
+        const open = toggle.getAttribute('aria-expanded') === 'true';
 
-    if (action === 'font-up') prefs.fontScale = Math.min((prefs.fontScale || 1) + 0.1, 1.5);
-    else if (action === 'font-down') prefs.fontScale = Math.max((prefs.fontScale || 1) - 0.1, 0.8);
-    else if (action === 'reset') prefs = {};
-    else prefs[action] = !prefs[action];
+        toggle.setAttribute('aria-expanded', String(!open));
+        panel.hidden = open;
 
-    save(prefs);
-    apply();
-  });
+    });
 
-  panel.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      toggle.click();
-      toggle.focus();
-    }
-  });
+    panel.addEventListener('click', (e) => {
+
+        const action = e.target.dataset.action;
+
+        if (!action) return;
+
+        if (action === 'font-up') {
+
+            prefs.fontScale = Math.min((prefs.fontScale ?? 1) + 0.1, 1.5);
+
+        } else if (action === 'font-down') {
+
+            prefs.fontScale = Math.max((prefs.fontScale ?? 1) - 0.1, 0.8);
+
+        } else if (action === 'reset') {
+
+            prefs = {};
+
+        } else {
+
+            prefs[action] = !prefs[action];
+
+        }
+
+        save(prefs);
+        apply();
+
+    });
+
+    panel.addEventListener('keydown', (e) => {
+
+        if (e.key === 'Escape') {
+
+            toggle.click();
+            toggle.focus();
+
+        }
+
+    });
 
 }
 
 apply();
-//thing end
-// hamburger
+
+
+   //HAMBURGER MENU
+
 const navbar = document.getElementById('navbar');
 const hamburger = document.getElementById('hamburger');
 
 function poof() {
+
+    if (!navbar || !hamburger) return;
 
     const isOpen = navbar.classList.toggle('open');
 
@@ -158,3 +287,5 @@ function poof() {
     hamburger.setAttribute('aria-expanded', String(isOpen));
 
 }
+
+/* HAMBURGER MENU END */

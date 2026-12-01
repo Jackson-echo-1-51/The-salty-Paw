@@ -211,11 +211,13 @@ span.Tradmark {
 }
 /*PRODUCT GRID END*/
 
+
 /* IMAGE CAROUSEL */
+
 .carousel {
     position: relative;
-    width: 10%;
-    max-width: 100px;
+    width: 500px;
+    max-width: 100%;
     margin: 0 auto;
     overflow: hidden;
     padding-bottom: 10px;
@@ -227,12 +229,15 @@ span.Tradmark {
 }
 
 .track img {
-    min-width: 100%;
+    flex: 0 0 100%;
     width: 100%;
-    height: auto;
+    height: 350px;
+    object-fit: contain;
     display: block;
 }
+
 /* IMAGE CAROUSEL END */
+
 
 /* HAMBURGER MENU */
 
