@@ -1,5 +1,7 @@
 
-/* ACCESSIBILITY SETTINGS */
+/* =========================================
+   ACCESSIBILITY SETTINGS
+========================================= */
 
 html {
     font-size: calc(100% * var(--font-scale, 1));
@@ -9,12 +11,15 @@ html {
     background: #001526;
     color: #ffffff;
 }
+
 .high-contrast a {
     color: #00ffff;
 }
+
 .high-contrast .navbar {
     background: #20445f;
 }
+
 .reduce-motion *,
 .reduce-motion *::before,
 .reduce-motion *::after {
@@ -34,6 +39,7 @@ html {
     outline: 3px solid #1a73e8;
     outline-offset: 2px;
 }
+
 #panel {
     text-align: left;
 }
@@ -43,14 +49,19 @@ html {
     margin: 5px 0;
 }
 
-/*GENERAL*/
+
+/* =========================================
+   GENERAL
+========================================= */
 
 * {
     box-sizing: border-box;
 }
 
 body {
-    font-family: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", Tahoma, Verdana, sans-serif;
+    font-family: "Trebuchet MS", "Lucida Grande",
+    "Lucida Sans Unicode", "Lucida Sans", Tahoma, Verdana, sans-serif;
+
     background-color: #20445f;
     color: #f1faff;
     font-size: 16px;
@@ -64,24 +75,131 @@ a {
 .invis {
     display: none;
 }
+
 button {
     border-radius: 5px;
     background-color: #f1daa7ff;
-    color: #66A0CC; 
+    color: #66A0CC;
     border: none;
     margin: 5px 0;
 }
-/*GENERAL END*/
 
-/* NAVBAR */
+
+/* =========================================
+   HOMEPAGE HERO
+========================================= */
+
+.hero {
+    display: grid;
+
+    /* Logo/tagline on left, carousel on right */
+    grid-template-columns: 2fr 1fr;
+
+    align-items: center;
+    position: relative;
+    gap: 25px;
+
+    width: 100%;
+    padding: 20px 30px 110px;
+}
+
+
+/* LOGO AND TAGLINE */
+
+.brand {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    width: 100%;
+}
+
+.brand .logo {
+    display: block;
+
+    width: 100%;
+    max-width: 600px;
+
+    height: auto;
+
+    margin: 0 auto;
+    padding: 0;
+}
+
+.brand .tagline {
+    width: 100%;
+
+    text-align: center;
+
+    font-size: clamp(35px, 5vw, 75px);
+    font-weight: normal;
+
+    font-family: "French Script MT", "Snell Roundhand",
+    "Apple Chancery", "Brush Script MT",
+    "Lucida Handwriting", cursive;
+
+    margin: 0;
+    padding: 0;
+}
+
+span.Tradmark {
+    font-size: .5em;
+    vertical-align: .5em;
+}
+
+
+/* =========================================
+   CAROUSEL
+========================================= */
+
+.carousel {
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    overflow: hidden;
+
+    padding-bottom: 10px;
+}
+
+.track {
+    display: flex;
+    transition: transform 0.4s ease-in-out;
+}
+
+.track img {
+    flex: 0 0 100%;
+
+    width: 100%;
+    height: 350px;
+
+    object-fit: contain;
+    display: block;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
 .nav {
-    margin: 0 auto !important;
+    display: block;
+    width: 100%;
+    margin: 0 auto;
 }
 
 .navbar {
     background-color: #f1daa7ff;
+
     padding: 0 10px;
     margin-bottom: 0;
+
     text-align: center;
     overflow: hidden;
 
@@ -97,6 +215,7 @@ button {
 
 .navlinks table {
     width: 100%;
+
     table-layout: fixed;
     border-collapse: collapse;
 }
@@ -107,8 +226,10 @@ button {
 
 .navlinks td {
     width: 33.333%;
+
     text-align: center;
     vertical-align: middle;
+
     padding: 5px;
 }
 
@@ -116,7 +237,6 @@ button {
     margin: 0;
     padding: 5px;
 }
-/*NAVBAR END*/
 
 table {
     table-layout: fixed;
@@ -125,46 +245,29 @@ table {
 }
 
 
-/* HEADINGS AND TEXT */
-
-.tagline {
-    margin-top: -25px;
-    text-align: center;
-    font-size: clamp(35px, 6vw, 75px);
-    font-weight: normal;
-    font-family: "French Script MT", "Snell Roundhand",
-    "Apple Chancery", "Brush Script MT", "Lucida Handwriting", cursive;
-    padding-top: 0;
-    padding-bottom: 0;
-    margin-bottom: 10px;
-}
+/* =========================================
+   COMPANY DESCRIPTION AND TEXT
+========================================= */
 
 .main {
+    display: block;
+
+    width: 100%;
+
     margin-top: 0;
-    padding-top: 0;
+    padding: 20px 30px;
+
     font-size: 1.25rem;
 }
 
-span.Tradmark {
-    font-size: .5em;
-    vertical-align: .5em;
-}
-/*HEADINGS AND TEXT END*/
 
-/* LOGO AND BANNERS */
-
-.logo {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 0;
-    padding-bottom: 0;
-    max-width: 100%;
-    height: auto;
-}
+/* =========================================
+   BANNERS
+========================================= */
 
 .banner {
     display: block;
+
     margin: 0 auto;
     width: 100%;
     height: auto;
@@ -174,14 +277,19 @@ span.Tradmark {
     width: 95%;
     margin: 0 auto;
 }
-/*LOGO AND BANNERS END*/
 
-/* PRODUCT GRID */
+
+/* =========================================
+   PRODUCT GRID
+========================================= */
 
 .grid {
     display: grid;
+
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
     gap: 20px;
+
     justify-content: center;
     align-items: center;
 }
@@ -189,8 +297,10 @@ span.Tradmark {
 .Product {
     display: flex;
     flex-direction: column;
+
     justify-content: center;
     align-items: center;
+
     min-width: 0;
     text-align: center;
 }
@@ -209,37 +319,11 @@ span.Tradmark {
 .Tee-Shirt p {
     margin-top: 1rem;
 }
-/*PRODUCT GRID END*/
 
 
-/* IMAGE CAROUSEL */
-
-.carousel {
-    position: relative;
-    width: 500px;
-    max-width: 100%;
-    margin: 0 auto;
-    overflow: hidden;
-    padding-bottom: 10px;
-}
-
-.track {
-    display: flex;
-    transition: transform 0.4s ease-in-out;
-}
-
-.track img {
-    flex: 0 0 100%;
-    width: 100%;
-    height: 350px;
-    object-fit: contain;
-    display: block;
-}
-
-/* IMAGE CAROUSEL END */
-
-
-/* HAMBURGER MENU */
+/* =========================================
+   HAMBURGER MENU
+========================================= */
 
 .hamburger {
     display: none;
@@ -250,9 +334,11 @@ span.Tradmark {
     transform: translateX(clamp(-200px, -35vw, -100px)) rotate(90deg);
     margin: 20px auto !important;
 }
-/* HAMBURGER MENU END */
 
-/* PHONE SCREENS (600px AND BELOW) */
+
+/* =========================================
+   PHONE SCREENS (600px AND BELOW)
+========================================= */
 
 @media screen and (max-width: 600px) {
 
@@ -260,10 +346,39 @@ span.Tradmark {
         font-size: 14px;
     }
 
-    .tagline {
+    /* HERO */
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+
+        gap: 15px;
+
+        padding: 10px 10px 20px;
+    }
+
+    .brand {
+        width: 100%;
+    }
+
+    .brand .logo {
+        max-width: 95%;
+    }
+
+    .brand .tagline {
         font-size: 38px;
         margin-top: 0;
     }
+
+    .hero .carousel {
+        display: block;
+
+        width: 100%;
+        max-width: 100%;
+    }
+
+
+    /* NAVIGATION */
 
     .navbar table {
         font-size: 14px;
@@ -274,60 +389,28 @@ span.Tradmark {
         overflow-wrap: anywhere;
     }
 
-    .logo {
-        max-width: 95%;
-        height: auto;
-    }
-
     .main {
-        font-size: 1rem;
-        padding: 10px;
-    }
-
-    .grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .Product img {
-        width: 180px;
-        max-width: 90%;
-    }
-
-    .Product p {
-        margin-bottom: 1.5rem;
-    }
-
-    .carousel {
+        display: block;
         width: 100%;
-        max-width: 100%;
-    }
-
-    .carousel button {
-        padding: 8px 12px;
-        font-size: 14px;
-    }
-
-    .info {
-        padding-left: 20px;
-        overflow-wrap: anywhere;
-    }
-
-    .return {
-        overflow-wrap: anywhere;
+        font-size: 1rem;
+        padding: 15px;
     }
 
     .hamburger {
         display: block !important;
+
         width: 100px;
         height: auto;
+
         margin: 0 auto !important;
+
         cursor: pointer;
         transition: transform 0.35s ease;
     }
 
     .navbar {
         max-height: 0;
+
         opacity: 0;
         transform: translateY(-10px);
         visibility: hidden;
@@ -341,13 +424,10 @@ span.Tradmark {
 
     .navbar.open {
         max-height: 300px;
+
         opacity: 1;
         transform: translateY(0);
         visibility: visible;
-    }
-
-    div.carousel {
-        display: none;
     }
 
     .navlinks {
@@ -368,12 +448,14 @@ span.Tradmark {
     .navlinks tr {
         display: flex;
         flex-direction: column;
+
         align-items: center;
         width: 100%;
     }
 
     .navlinks td {
         display: block;
+
         width: 100%;
         text-align: center;
     }
@@ -382,10 +464,39 @@ span.Tradmark {
         width: 100%;
         text-align: center;
     }
+
+
+    /* PRODUCTS */
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .Product img {
+        width: 180px;
+        max-width: 90%;
+    }
+
+    .Product p {
+        margin-bottom: 1.5rem;
+    }
+
+    .info {
+        padding-left: 20px;
+        overflow-wrap: anywhere;
+    }
+
+    .return {
+        overflow-wrap: anywhere;
+    }
+
 }
 
 
-/* TABLET SCREENS (601px - 1024px) */
+/* =========================================
+   TABLET SCREENS (601px - 1024px)
+========================================= */
 
 @media screen and (min-width: 601px) and (max-width: 1024px) {
 
@@ -393,9 +504,22 @@ span.Tradmark {
         font-size: 16px;
     }
 
-    .tagline {
+    /* HERO */
+
+    .hero {
+        grid-template-columns: 1.3fr 1fr;
+
+        gap: 15px;
+
+        padding: 20px 15px 90px;
+    }
+
+    .brand .tagline {
         font-size: 55px;
     }
+
+
+    /* NAVIGATION */
 
     .navbar table {
         font-size: 18px;
@@ -408,9 +532,12 @@ span.Tradmark {
 
     .main {
         font-size: 1.15rem;
-        padding-left: 20px;
-        padding-right: 20px;
+
+        padding: 20px;
     }
+
+
+    /* PRODUCTS */
 
     .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -422,13 +549,12 @@ span.Tradmark {
         max-width: 90%;
     }
 
-    .carousel {
-        max-width: 95%;
-    }
 }
 
 
-/* LARGE SCREENS (1025px AND ABOVE) */
+/* =========================================
+   LARGE SCREENS (1025px AND ABOVE)
+========================================= */
 
 @media screen and (min-width: 1025px) {
 
@@ -436,24 +562,39 @@ span.Tradmark {
         font-size: 18px;
     }
 
-    .tagline {
+    /* HERO */
+
+    .hero {
+        grid-template-columns: 2fr 1fr;
+
+        gap: 25px;
+
+        padding: 20px 30px 110px;
+    }
+
+    .brand .tagline {
         font-size: 75px;
     }
+
+    .brand .logo {
+        max-width: 600px;
+    }
+
+
+    /* NAVIGATION */
 
     .navbar table {
         font-size: 24px;
     }
 
-    .logo {
-        max-width: 100%;
-        height: auto;
-    }
-
     .main {
         font-size: 1.25rem;
-        padding-left: 30px;
-        padding-right: 30px;
+
+        padding: 20px 30px;
     }
+
+
+    /* PRODUCTS */
 
     .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -465,7 +606,9 @@ span.Tradmark {
         max-width: 100%;
     }
 
-    .carousel {
-        max-width: 800px;
-    }
 }
+
+
+/* =========================================
+   END OF STYLESHEET
+========================================= */
