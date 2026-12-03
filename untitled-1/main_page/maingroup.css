@@ -1,7 +1,4 @@
-
-/* =========================================
-   ACCESSIBILITY SETTINGS
-========================================= */
+/*ACCESSIBILITY SETTINGS*/
 
 html {
     font-size: calc(100% * var(--font-scale, 1));
@@ -50,9 +47,7 @@ html {
 }
 
 
-/* =========================================
-   GENERAL
-========================================= */
+/*GENERAL*/
 
 * {
     box-sizing: border-box;
@@ -85,9 +80,7 @@ button {
 }
 
 
-/* =========================================
-   HOMEPAGE HERO
-========================================= */
+/*HOMEPAGE HERO*/
 
 .hero {
     display: grid;
@@ -151,9 +144,7 @@ span.Tradmark {
 }
 
 
-/* =========================================
-   CAROUSEL
-========================================= */
+/*CAROUSEL*/
 
 .carousel {
     position: relative;
@@ -184,9 +175,7 @@ span.Tradmark {
 }
 
 
-/* =========================================
-   NAVIGATION
-========================================= */
+/*NAVIGATION*/
 
 .nav {
     display: block;
@@ -245,9 +234,7 @@ table {
 }
 
 
-/* =========================================
-   COMPANY DESCRIPTION AND TEXT
-========================================= */
+/*COMPANY DESCRIPTION AND TEXT*/
 
 .main {
     display: block;
@@ -261,9 +248,7 @@ table {
 }
 
 
-/* =========================================
-   BANNERS
-========================================= */
+/*BANNERS*/
 
 .banner {
     display: block;
@@ -279,9 +264,7 @@ table {
 }
 
 
-/* =========================================
-   PRODUCT GRID
-========================================= */
+/*PRODUCT GRID*/
 
 .grid {
     display: grid;
@@ -321,9 +304,7 @@ table {
 }
 
 
-/* =========================================
-   HAMBURGER MENU
-========================================= */
+/*HAMBURGER MENU*/
 
 .hamburger {
     display: none;
@@ -336,17 +317,13 @@ table {
 }
 
 
-/* =========================================
-   PHONE SCREENS (600px AND BELOW)
-========================================= */
+/*PHONE SCREENS (600px AND BELOW)*/
 
 @media screen and (max-width: 600px) {
 
     body {
         font-size: 14px;
     }
-
-    /* HERO */
 
     .hero {
         display: flex;
@@ -490,13 +467,18 @@ table {
     .return {
         overflow-wrap: anywhere;
     }
-
+    .carousel {
+        display: none !important;
+        width: 0;
+    }
+    .track img {
+        display: none !important;
+    }
 }
 
 
-/* =========================================
-   TABLET SCREENS (601px - 1024px)
-========================================= */
+
+/*TABLET SCREENS (601px - 1024px)*/
 
 @media screen and (min-width: 601px) and (max-width: 1024px) {
 
@@ -548,21 +530,17 @@ table {
         width: 180px;
         max-width: 90%;
     }
-
 }
 
 
-/* =========================================
-   LARGE SCREENS (1025px AND ABOVE)
-========================================= */
+
+ /*LARGE SCREENS (1025px AND ABOVE)*/
 
 @media screen and (min-width: 1025px) {
 
     body {
         font-size: 18px;
     }
-
-    /* HERO */
 
     .hero {
         grid-template-columns: 2fr 1fr;
@@ -609,6 +587,5 @@ table {
 }
 
 
-/* =========================================
-   END OF STYLESHEET
-========================================= */
+
+   /*END OF STYLESHEET
