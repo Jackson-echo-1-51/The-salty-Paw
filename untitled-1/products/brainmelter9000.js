@@ -102,3 +102,8 @@ function poof() {
     hamburger.setAttribute('aria-expanded', String(isOpen));
 
 }
+// PRODUCT IMAGE SWITCHER
+
+function oxygdepvcode(image) {
+    document.getElementById('amamazones').src = image;
+}
