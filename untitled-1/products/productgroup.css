@@ -169,7 +169,14 @@ span.Tradmark {
 /* HAMBURGER MENU END */
 
 /* PHONE SCREENS (600px AND BELOW) */
-
+@media screen and (max-width: 1000px) {
+.fthis {
+    display: block;
+    width: 100%;
+}
+}
+@media screen and (min-width: 1001px) {
+} 
 /*Media querries end*/
 
 .orderinfo{
@@ -254,9 +261,120 @@ button {
 width: 100%;
 overflow: hidden;
 }
+#dumbjs{
+width: 100%;
+overflow: hidden;
+}
 .wwssadadqec{
     text-align: right;
+
+}.evythin1{
+    display: block;
 }
-.short{
-    text-align: center;
+/* PRODUCT LAYOUT */
+.product-layout {
+display: grid;
+grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+gap: 30px;
+align-items: start;
+width: 100%;
+}
+/* IMAGE GALLERY */
+.product-gallery {
+margin-top: 10px;
+display: flex;
+align-items: flex-start;
+gap: 15px;
+width: 100%;
+max-width: 100%;
+min-width: 0;
+}
+.product-thumbnails {
+display: flex;
+flex-direction: column;
+gap: 10px;
+flex-shrink: 0;
+}
+.prev {
+width: 75px;
+height: auto;
+max-width: 100%;
+cursor: pointer;
+}
+.product-main-image {
+flex: 1;
+min-width: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+#amamazones {
+display: block;
+width: 100%;
+max-width: 500px;
+height: auto;
+object-fit: contain;
+}
+/* PRODUCT DESCRIPTION */
+.text {
+width: 100%;
+min-width: 0;
+text-align: left;
+}
+.pname {
+font-size: 1.1rem;
+font-weight: bold;
+text-align: center;
+}
+.pdesc {
+text-align: left;
+}
+.omgbuy {
+font-size: 1.1rem;
+}
+/* MOBILE */
+@media screen and (max-width: 800px) {
+.product-layout {
+display: flex;
+flex-direction: column;
+gap: 20px;
+width: 100%;
+}
+.product-gallery {
+margin-top: 10px;
+width: 100%;
+flex-direction: column;
+align-items: center;
+}
+.product-main-image {
+width: 100%;
+text-align: center;
+}
+#amamazones {
+width: 100%;
+max-width: 450px;
+height: auto;
+margin: 0 auto;
+}
+.product-thumbnails {
+order: 2;
+flex-direction: row;
+justify-content: center;
+flex-wrap: wrap;
+width: 100%;
+}
+.prev {
+width: 65px;
+}
+.text {
+width: 100%;
+text-align: left;
+}
+.pname {
+text-align: center;
+}
+.omgbuy {
+display: block;
+margin: 15px auto;
+}
 }

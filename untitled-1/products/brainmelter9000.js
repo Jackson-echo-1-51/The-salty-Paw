@@ -106,4 +106,5 @@ function poof() {
 
 function oxygdepvcode(image) {
     document.getElementById('amamazones').src = image;
+      document.getElementById('dumbjs').src = image;
 }
