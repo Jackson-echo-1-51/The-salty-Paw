@@ -168,28 +168,28 @@ span.Tradmark {
 }
 /* HAMBURGER MENU END */
 
-/* PHONE SCREENS (600px AND BELOW) */
-@media screen and (max-width: 1000px) {
-.fthis {
-    display: block;
-    width: 100%;
-}
-}
-@media screen and (min-width: 1001px) {
-} 
-/*Media querries end*/
+.orderinfo {
+    display: none;
+    background-color: azure;
+    color: #20445f;
+    border-radius: 10px;
 
-.orderinfo{
-      display: none;
-      background-color: azure;
-      color: #20445f;
-      border-radius: 10px;
-      width: fit-content;
-      height: fit-content;
-position: absolute;
-place-self: center;
-inset: 0;
-align-content: center;
+    width: 500px;
+    max-width: 90vw;
+    height: auto;
+    min-height: 350px;
+
+    padding: 25px;
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    align-content: center;
+    text-align: center;
+
+    z-index: 1000;
 }
 .thingymabob {
     font-size: 1rem !important;
@@ -281,7 +281,6 @@ width: 100%;
 }
 /* IMAGE GALLERY */
 .product-gallery {
-margin-top: 10px;
 display: flex;
 align-items: flex-start;
 gap: 15px;
@@ -292,6 +291,7 @@ min-width: 0;
 .product-thumbnails {
 display: flex;
 flex-direction: column;
+margin-top: 10px;
 gap: 10px;
 flex-shrink: 0;
 }
@@ -333,7 +333,7 @@ text-align: left;
 font-size: 1.1rem;
 }
 /* MOBILE */
-@media screen and (max-width: 800px) {
+@media screen and (max-width: 600px) {
 .product-layout {
 display: flex;
 flex-direction: column;
@@ -377,4 +377,30 @@ text-align: center;
 display: block;
 margin: 15px auto;
 }
+}
+/* DESKTOP PRODUCT LAYOUT FIX */
+@media screen and (min-width: 601px) {
+    .product-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 30px;
+        align-items: start;
+        width: 100%;
+    }
+
+    .product-gallery {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .product-thumbnails {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .text {
+        width: 100%;
+        text-align: left;
+    }
 }

@@ -1,5 +1,4 @@
  /* Place your JavaScript in this file */
- alert('rwd broke the font size needs to be fixed but i dont have access to my tools at the moment, tldr: fix later');
 
 console.log('before you even THINK about asking to change the site pathing, remember that everything her can break at a moments notice');
 const cardbox = document.getElementById('beanz');
