@@ -3,7 +3,6 @@
 html {
     font-size: calc(100% * var(--font-scale, 1));
 }
-
 .high-contrast body {
     background: #001526;
     color: #ffffff;
@@ -85,18 +84,30 @@ button {
 .hero {
     display: grid;
 
-    /* Logo/tagline on left, carousel on right */
-    grid-template-columns: 2fr 1fr;
+    /* Two equal halves of the screen */
+    grid-template-columns: 1fr 1fr;
 
     align-items: center;
     position: relative;
-    gap: 25px;
+    gap: 0;
 
     width: 100%;
-    padding: 20px 30px 110px;
+    padding: 20px 0 110px;
 }
+.carousel {
+    position: relative;
 
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 
+    margin: 0;
+    overflow: hidden;
+
+    padding: 0 10px 10px;
+
+    grid-column: 2;
+}
 /* LOGO AND TAGLINE */
 
 .brand {
@@ -106,8 +117,10 @@ button {
     align-items: center;
     justify-content: center;
 
-    min-width: 0;
     width: 100%;
+    min-width: 0;
+
+    grid-column: 1;
 }
 
 .brand .logo {
@@ -474,6 +487,10 @@ table {
     .track img {
         display: none !important;
     }
+    .Acc-btns {
+    margin: 0 auto;
+    zoom: 1.5;
+    }
 }
 
 
@@ -488,13 +505,13 @@ table {
 
     /* HERO */
 
-    .hero {
-        grid-template-columns: 1.3fr 1fr;
+.hero {
+    grid-template-columns: 1fr 1fr;
 
-        gap: 15px;
+    gap: 0;
 
-        padding: 20px 15px 90px;
-    }
+    padding: 20px 0 90px;
+}
 
     .brand .tagline {
         font-size: 55px;
@@ -530,6 +547,10 @@ table {
         width: 180px;
         max-width: 90%;
     }
+    .Acc-btns {
+    margin: 0 auto;
+    zoom: 1.05;
+    }
 }
 
 
@@ -542,13 +563,13 @@ table {
         font-size: 18px;
     }
 
-    .hero {
-        grid-template-columns: 2fr 1fr;
+.hero {
+    grid-template-columns: 1fr 1fr;
 
-        gap: 25px;
+    gap: 0;
 
-        padding: 20px 30px 110px;
-    }
+    padding: 20px 0 110px;
+}
 
     .brand .tagline {
         font-size: 75px;
@@ -583,9 +604,8 @@ table {
         width: 200px;
         max-width: 100%;
     }
-
+    .Acc-btns {
+    margin: 0 auto;
+    zoom: 1.05;
+    }
 }
-
-
-
-   /*END OF STYLESHEET

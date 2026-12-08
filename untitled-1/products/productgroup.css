@@ -8,7 +8,6 @@ html {
     text-align: center !important;
     align-self: center !important;
 }
-
 .high-contrast body {
     background: #001526;
     color: #ffffff;
@@ -68,12 +67,19 @@ a {
 .invis {
     display: none;
 }
-button {
+button.kars {
     border-radius: 5px;
     background-color: #f1daa7ff;
     color: #66A0CC;
     border: none;
-    margin: 5px auto;
+    margin: 5px 0;
+}
+#panel button {
+    border-radius: 5px;
+    background-color: #f1daa7ff;
+    color: #66A0CC;
+    border: none;
+    margin: 5px 0;
 }
 /*GENERAL END*/
 
@@ -377,6 +383,10 @@ text-align: center;
 display: block;
 margin: 15px auto;
 }
+.Acc-btns {
+margin: 0 auto;
+zoom: 1.5;
+}
 }
 /* DESKTOP PRODUCT LAYOUT FIX */
 @media screen and (min-width: 601px) {
@@ -402,5 +412,9 @@ margin: 15px auto;
     .text {
         width: 100%;
         text-align: left;
+    }
+    .Acc-btns {
+    margin: 0 auto;
+    zoom: 1.05;
     }
 }
