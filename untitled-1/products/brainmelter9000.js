@@ -68,7 +68,7 @@ if (toggle && panel) {
     const action = e.target.dataset.action;
     if (!action) return;
 
-    if (action === 'font-up') prefs.fontScale = Math.min((prefs.fontScale || 1) + 0.1, 1.5);
+    if (action === 'font-up') prefs.fontScale = Math.min((prefs.fontScale || 1) + 0.1, 2);
     else if (action === 'font-down') prefs.fontScale = Math.max((prefs.fontScale || 1) - 0.1, 0.8);
     else if (action === 'reset') prefs = {};
     else prefs[action] = !prefs[action];
@@ -105,5 +105,4 @@ function poof() {
 
 function oxygdepvcode(image) {
     document.getElementById('amamazones').src = image;
-      document.getElementById('dumbjs').src = image;
 }

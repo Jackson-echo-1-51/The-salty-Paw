@@ -5,6 +5,7 @@
     <meta name="author" content="Owen, Jackson, William, and Kellan">
     <link rel="stylesheet" href="productgroup.css">
     <link rel="icon" class="favacon" type="image/png" href="\../main_page/Thesaltypawlogo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
   </head>
   <body>
    <div class="Acc-btns">
@@ -12,7 +13,7 @@
   Accessibility options
 </button>
 
-<div id="panel" role="region" label="Accessibility options" hidden>
+<div id="panel" role="region" aria-activedescendant="Accessibility options" hidden>
   <button data-action="font-up">Larger text</button>
   <button data-action="font-down">Smaller text</button>
   <button data-action="contrast" aria-pressed="false">High contrast</button>
@@ -44,15 +45,17 @@
           </div>
       <div id="beanz" class="orderinfo">
         <div class="thingymabob">
-        <form method="dialog" onsubmit="unbuy1()">
+        <form onsubmit="unbuy1(); return false;">
     <label> Name on the card<br> <input name="ccname" placeholder="First-Name Last-Name" autofocus required/></label>
 <br><br>
     <label>Credit card number<br> <input name="cardnumber" placeholder="Type Here" pattern="[0-9]{12,19}" required/> </label>
 <br><br>
     <label> Card Security Code <br> <input name="csc" placeholder="Type Here" pattern="[0-9]{3,4}" required/> </label>
 <br><br>
-    <label>Expiry date<br> <input name="cc-exp" placeholder="mm-yy" requiredpattern="[0-1][0-9]-[0-9][0-9]"/></label>
+    <label>Expiry date<br> <input name="cc-exp" placeholder="mm-yy" pattern="[0-1][0-9]-[0-9][0-9]"/></label>
 <br><br>
+    <label>Shipping Adress<br> <input name="shipping info" placeholder="type here"/></label>
+    <br><br>
     <button class="ohno">
       Purchase
     </button>
@@ -71,7 +74,7 @@
                 id="amamazones"
                 class="shirt"
                 src="./shirt/2026_11_04_0hx_Kleki.png"
-                alt="A man wearing a tan shirt that has the The Salty Paw logo on it">
+                alt="Shirt">
         </div>
 
     </div>

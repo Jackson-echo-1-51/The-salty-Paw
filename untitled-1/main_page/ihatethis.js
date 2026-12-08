@@ -4,9 +4,7 @@
 console.log('before you even THINK about asking to change the site pathing, remember that everything her can break at a moments notice');
 
 
-/* ==============================
-   CAROUSEL
-============================== */
+/*CAROUSEL*/
 
 const track = document.querySelector('.track');
 
@@ -234,7 +232,7 @@ if (toggle && panel) {
 
         if (action === 'font-up') {
 
-            prefs.fontScale = Math.min((prefs.fontScale ?? 1) + 0.1, 1.5);
+            prefs.fontScale = Math.min((prefs.fontScale ?? 1) + 0.1, 2.0);
 
         } else if (action === 'font-down') {
 

@@ -12,6 +12,14 @@ html {
     color: #00ffff;
 }
 
+.high-contrast button,
+.high-contrast input,
+.high-contrast select,
+.high-contrast textarea {
+    background-color: #ffffff;
+    color: #001526;
+    border: 2px solid #00ffff;
+}
 .high-contrast .navbar {
     background: #20445f;
 }
@@ -25,9 +33,9 @@ html {
 }
 
 .dyslexia-font body {
-    font-family: "Atkinson Hyperlegible", Verdana, sans-serif;
-    letter-spacing: .03em;
-    line-height: 1.7;
+    font-family: Arial, Verdana, sans-serif;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
 }
 
 #toggle:focus-visible,
@@ -500,7 +508,7 @@ table {
 @media screen and (min-width: 601px) and (max-width: 1024px) {
 
     body {
-        font-size: 16px;
+        font-size: 20px;
     }
 
     /* HERO */
@@ -560,7 +568,7 @@ table {
 @media screen and (min-width: 1025px) {
 
     body {
-        font-size: 18px;
+        font-size: 25px;
     }
 
 .hero {
